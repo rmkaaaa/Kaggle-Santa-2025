@@ -18,3 +18,10 @@ def unique(ids):
 def finite(values):
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite result")
+from math import ceil, sqrt
+
+GAP = .0001
+WIDTH = .7 + GAP
+HEIGHT = 1 + GAP
+
+
