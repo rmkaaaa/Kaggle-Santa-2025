@@ -25,3 +25,7 @@ WIDTH = .7 + GAP
 HEIGHT = 1 + GAP
 
 
+def expected_keys():
+    return [f"{n:03}_{i}" for n in range(1, 201) for i in range(n)]
+
+
