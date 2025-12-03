@@ -29,3 +29,11 @@ def expected_keys():
     return [f"{n:03}_{i}" for n in range(1, 201) for i in range(n)]
 
 
+def load_template():
+    frame = read("sample_submission")
+    unique(frame.id)
+    if frame.id.tolist() != expected_keys():
+        raise ValueError("Unexpected groups")
+    return frame
+
+
