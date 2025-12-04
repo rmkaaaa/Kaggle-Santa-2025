@@ -42,3 +42,7 @@ def square_grid(n):
     return [(cols, 0)] * ceil(n / cols)
 
 
+def strip_height(angle):
+    return WIDTH if angle else HEIGHT
+
+
