@@ -37,3 +37,8 @@ def load_template():
     return frame
 
 
+def square_grid(n):
+    cols = ceil(sqrt(n))
+    return [(cols, 0)] * ceil(n / cols)
+
+
