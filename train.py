@@ -46,3 +46,7 @@ def strip_height(angle):
     return WIDTH if angle else HEIGHT
 
 
+def strip_width(angle):
+    return HEIGHT if angle else WIDTH
+
+
