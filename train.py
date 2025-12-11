@@ -50,3 +50,9 @@ def strip_width(angle):
     return HEIGHT if angle else WIDTH
 
 
+def layout_cost(rows):
+    width = max(count * strip_width(angle) for count, angle in rows)
+    height = sum(strip_height(angle) for _, angle in rows)
+    return max(width, height)
+
+
