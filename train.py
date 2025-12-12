@@ -60,3 +60,9 @@ def uniform_rows(n):
     return min(([(c, 0)] * ceil(n/c) for c in range(1, n+1)), key=layout_cost)
 
 
+def width_candidates(limit):
+    for w in [WIDTH, HEIGHT]:
+        for i in range(1, int(limit/w)+1):
+            yield i*w
+
+
