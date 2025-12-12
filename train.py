@@ -56,3 +56,7 @@ def layout_cost(rows):
     return max(width, height)
 
 
+def uniform_rows(n):
+    return min(([(c, 0)] * ceil(n/c) for c in range(1, n+1)), key=layout_cost)
+
+
