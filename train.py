@@ -80,3 +80,7 @@ def mixed_rows(n):
     return best
 
 
+def anchor(x, y, angle):
+    return (x+.8, y+.35, 90) if angle else (x+.35, y+.2, 0)
+
+
