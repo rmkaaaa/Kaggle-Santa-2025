@@ -66,3 +66,17 @@ def width_candidates(limit):
             yield i*w
 
 
+def mixed_rows(n):
+    best = uniform_rows(n)
+    for w in width_candidates(layout_cost(best)):
+        a, b = int((w+1e-10)/WIDTH), int((w+1e-10)/HEIGHT)
+        if not b:
+            continue
+        for upright in range(n//a + 1):
+            sideways = ceil((n-upright*a)/b)
+            rows = [(a, 0)] * upright + [(b, 90)] * sideways
+            if layout_cost(rows) < layout_cost(best):
+                best = rows
+    return best
+
+
