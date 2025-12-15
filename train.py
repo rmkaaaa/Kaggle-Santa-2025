@@ -84,3 +84,15 @@ def anchor(x, y, angle):
     return (x+.8, y+.35, 90) if angle else (x+.35, y+.2, 0)
 
 
+def place(n, rows):
+    points = []
+    y = 0
+    for count, angle in rows:
+        for col in range(count):
+            points.append(anchor(col*strip_width(angle), y, angle))
+            if len(points) == n:
+                return points
+        y += strip_height(angle)
+    raise ValueError("Insufficient capacity")
+
+
