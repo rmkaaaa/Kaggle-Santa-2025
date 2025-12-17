@@ -96,3 +96,8 @@ def place(n, rows):
     raise ValueError("Insufficient capacity")
 
 
+def rectangles(points):
+    return np.array([(x-.8, y-.35, x+.2, y+.35) if a else
+                     (x-.35, y-.2, x+.35, y+.8) for x,y,a in points])
+
+
