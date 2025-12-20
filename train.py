@@ -101,3 +101,10 @@ def rectangles(points):
                      (x-.35, y-.2, x+.35, y+.8) for x,y,a in points])
 
 
+def check_clearance(boxes):
+    lo = np.maximum(boxes[:, None, :2], boxes[None, :, :2])
+    hi = np.minimum(boxes[:, None, 2:], boxes[None, :, 2:])
+    if np.triu((hi > lo).all(axis=2), 1).any():
+        raise ValueError("Overlapping envelopes")
+
+
