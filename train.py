@@ -108,3 +108,9 @@ def check_clearance(boxes):
         raise ValueError("Overlapping envelopes")
 
 
+def score(points):
+    boxes = rectangles(points)
+    side = (boxes[:, 2:].max(axis=0) - boxes[:, :2].min(axis=0)).max()
+    return side**2 / len(points)
+
+
