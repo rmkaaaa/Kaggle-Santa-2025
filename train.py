@@ -118,3 +118,8 @@ def format_coordinate(value):
     return f"s{value:.6f}"
 
 
+def select_layout(n):
+    options = [place(n, f(n)) for f in (square_grid, uniform_rows, mixed_rows)]
+    return min(options, key=score), [score(p) for p in options]
+
+
