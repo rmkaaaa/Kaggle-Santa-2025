@@ -114,3 +114,7 @@ def score(points):
     return side**2 / len(points)
 
 
+def format_coordinate(value):
+    return f"s{value:.6f}"
+
+
