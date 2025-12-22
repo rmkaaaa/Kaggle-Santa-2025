@@ -123,3 +123,13 @@ def select_layout(n):
     return min(options, key=score), [score(p) for p in options]
 
 
+def solve_groups():
+    output, results = [], []
+    for n in range(1, 201):
+        points, scores = select_layout(n)
+        check_clearance(rectangles(points))
+        output.extend(points)
+        results.append(scores + [score(points)])
+    return output, results
+
+
