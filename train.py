@@ -139,3 +139,10 @@ def export_layout(frame, points):
     frame.to_csv("submission.csv", index=False)
 
 
+def main():
+    frame = load_template()
+    points, results = solve_groups()
+    scores = pd.DataFrame(results, columns=["square", "uniform", "mixed", "selected"])
+    scores.index += 1
+    scores.to_csv("scores.csv", index_label="n")
+    export_layout(frame, points)
