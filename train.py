@@ -133,3 +133,9 @@ def solve_groups():
     return output, results
 
 
+def export_layout(frame, points):
+    for col, values in zip(["x", "y", "deg"], zip(*points)):
+        frame[col] = list(map(format_coordinate, values))
+    frame.to_csv("submission.csv", index=False)
+
+
