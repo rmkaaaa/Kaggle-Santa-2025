@@ -146,3 +146,7 @@ def main():
     scores.index += 1
     scores.to_csv("scores.csv", index_label="n")
     export_layout(frame, points)
+
+
+if __name__ == "__main__":
+    main()
