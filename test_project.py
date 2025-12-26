@@ -10,3 +10,7 @@ out = pd.read_csv("submission.csv")
 class Checks(unittest.TestCase):
     def test_output(self):
         self.assertFalse(s.empty)
+
+    def test_empty_keys(self):
+        with self.assertRaises(ValueError):
+            t.unique(pd.Series([], dtype=int))
