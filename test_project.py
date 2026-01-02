@@ -26,3 +26,6 @@ class Checks(unittest.TestCase):
     def test_infinite_values(self):
         with self.assertRaises(ValueError):
             t.finite(np.array([np.inf]))
+
+    def test_keys(self):
+        self.assertTrue(out.id.tolist()==t.expected_keys())
