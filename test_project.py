@@ -29,3 +29,6 @@ class Checks(unittest.TestCase):
 
     def test_keys(self):
         self.assertTrue(out.id.tolist()==t.expected_keys())
+
+    def test_row_count(self):
+        self.assertTrue(len(out)==20100)
