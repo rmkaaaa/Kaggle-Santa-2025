@@ -32,3 +32,6 @@ class Checks(unittest.TestCase):
 
     def test_row_count(self):
         self.assertTrue(len(out)==20100)
+
+    def test_prefixes(self):
+        self.assertTrue(all(out[c].str.startswith("s").all() for c in ("x","y","deg")))
