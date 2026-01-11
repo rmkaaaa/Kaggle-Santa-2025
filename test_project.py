@@ -35,3 +35,6 @@ class Checks(unittest.TestCase):
 
     def test_prefixes(self):
         self.assertTrue(all(out[c].str.startswith("s").all() for c in ("x","y","deg")))
+
+    def test_groups(self):
+        self.assertTrue(len(s)==200)
