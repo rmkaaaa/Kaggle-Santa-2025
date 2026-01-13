@@ -38,3 +38,6 @@ class Checks(unittest.TestCase):
 
     def test_groups(self):
         self.assertTrue(len(s)==200)
+
+    def test_single(self):
+        self.assertTrue(t.score([(0,0,0)])==1)
