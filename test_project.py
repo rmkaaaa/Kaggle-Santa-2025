@@ -41,3 +41,6 @@ class Checks(unittest.TestCase):
 
     def test_single(self):
         self.assertTrue(t.score([(0,0,0)])==1)
+
+    def test_angles(self):
+        self.assertTrue(set(out.deg.str[1:].astype(float)) <= {0,90})
