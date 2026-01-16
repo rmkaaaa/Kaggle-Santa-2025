@@ -44,3 +44,6 @@ class Checks(unittest.TestCase):
 
     def test_angles(self):
         self.assertTrue(set(out.deg.str[1:].astype(float)) <= {0,90})
+
+    def test_bounds(self):
+        self.assertTrue(out.x.str[1:].astype(float).abs().max()<100 and out.y.str[1:].astype(float).abs().max()<100)
