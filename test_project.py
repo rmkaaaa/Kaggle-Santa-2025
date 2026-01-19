@@ -47,3 +47,6 @@ class Checks(unittest.TestCase):
 
     def test_bounds(self):
         self.assertTrue(out.x.str[1:].astype(float).abs().max()<100 and out.y.str[1:].astype(float).abs().max()<100)
+
+    def test_best(self):
+        self.assertTrue(np.allclose(s.selected,s.min(axis=1)))
