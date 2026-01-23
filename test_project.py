@@ -50,3 +50,6 @@ class Checks(unittest.TestCase):
 
     def test_best(self):
         self.assertTrue(np.allclose(s.selected,s.min(axis=1)))
+
+    def test_capacity(self):
+        self.assertTrue(len(t.place(107,t.mixed_rows(107)))==107)
