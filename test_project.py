@@ -53,3 +53,6 @@ class Checks(unittest.TestCase):
 
     def test_capacity(self):
         self.assertTrue(len(t.place(107,t.mixed_rows(107)))==107)
+
+    def test_separation(self):
+        self.assertTrue(all(t.check_clearance(t.rectangles(g.iloc[:,1:].apply(lambda c:c.str[1:].astype(float)).values)) is None for _,g in out.groupby(out.id.str[:3])))
