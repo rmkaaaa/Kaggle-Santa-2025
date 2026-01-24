@@ -56,3 +56,6 @@ class Checks(unittest.TestCase):
 
     def test_separation(self):
         self.assertTrue(all(t.check_clearance(t.rectangles(g.iloc[:,1:].apply(lambda c:c.str[1:].astype(float)).values)) is None for _,g in out.groupby(out.id.str[:3])))
+
+    def test_collision(self):
+        self.assertTrue(self.assertRaises(ValueError,t.check_clearance,t.rectangles([(0,0,0)]*2)) is None)
