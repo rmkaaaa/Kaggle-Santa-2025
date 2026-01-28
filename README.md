@@ -8,4 +8,6 @@ Start with a square grid, optimize the column count, then enumerate strip widths
 
 The local objective sums squared bounding side divided by tree count over sizes 1 to 200. The envelopes are exact for axis-aligned orientations.
 
+Checking disjoint rectangles rules out collisions but also excludes feasible interlocking branches. The result is a conservative baseline.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025–2026 study schedule.
