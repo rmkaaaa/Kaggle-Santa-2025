@@ -10,4 +10,6 @@ The local objective sums squared bounding side divided by tree count over sizes 
 
 Checking disjoint rectangles rules out collisions but also excludes feasible interlocking branches. The result is a conservative baseline.
 
+Total cost dropped from 199.8216 to 158.0190 with uniform rows and to 149.3870 with mixed rows.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025–2026 study schedule.
