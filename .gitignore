@@ -6,3 +6,6 @@ submission.csv
 .venv/
 __pycache__/
 .DS_Store
+
+geometry.so
+packed.csv

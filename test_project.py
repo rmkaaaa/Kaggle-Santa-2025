@@ -59,3 +59,16 @@ class Checks(unittest.TestCase):
 
     def test_collision(self):
         self.assertTrue(self.assertRaises(ValueError,t.check_clearance,t.rectangles([(0,0,0)]*2)) is None)
+
+    def test_serialized_lattice(self):
+        import refine as r
+        df = pd.read_csv("packed.csv")
+        self.assertTrue(df.id.equals(out.id))
+        measured = []
+        for _, group in df.groupby(df.id.str[:3]):
+            points = group.iloc[:,1:].apply(lambda c:c.str[1:].astype(float)).values
+            angle = points[0,2] % 180
+            q = r.transform(points,-angle)
+            q[:,2] = np.round(q[:,2]/180)*180 % 360
+            measured.append(r.verify(q, angle))
+        np.testing.assert_allclose(measured,pd.read_csv("refined.csv").cost,atol=1e-10)

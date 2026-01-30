@@ -10,7 +10,7 @@ The local objective sums squared bounding side divided by tree count over sizes 
 
 Checking disjoint rectangles rules out collisions but also excludes feasible interlocking branches. The result is a conservative baseline.
 
-Total cost dropped from 199.8216 to 158.0190 with uniform rows and to 149.3870 with mixed rows.
+Total cost dropped from 199.8216 to 158.0190 with uniform rows and to 149.3870 with mixed rows. Rotated lattices and local annealing reduced the total to **74.12546**.
 
 ## Reproduce
 
@@ -20,6 +20,8 @@ Place the inputs listed in inputs.sha256 under `data/`. From the repository root
 python -m pip install -r requirements.txt
 shasum -a 256 -c inputs.sha256
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+g++ -O3 -shared -fPIC geometry.cpp -o geometry.so
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python refine.py
 python -m unittest
 ```
 
